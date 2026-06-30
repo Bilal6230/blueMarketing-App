@@ -1,0 +1,1 @@
+export const API_BASE_URL = 'http://YOUR_LOCAL_IP/api/v1/mobile';
