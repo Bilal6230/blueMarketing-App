@@ -60,7 +60,16 @@ export function usePermissions() {
         case 'crm':
           return hasPermission(permissions.readLead);
         case 'attendance':
-          return isAuthenticated;
+          return (
+            hasAnyPermission([
+              permissions.readAttendance,
+              permissions.createAttendance,
+              permissions.updateAttendance,
+              permissions.readLabour,
+              permissions.createLabour,
+              permissions.updateLabour,
+            ]) || hasAdminAccess
+          );
         case 'stock':
           return (
             hasAnyPermission([permissions.readStock, permissions.createStock]) || hasAdminAccess

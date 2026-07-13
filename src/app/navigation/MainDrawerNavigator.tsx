@@ -54,7 +54,9 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
   const selectedProject = useProjectStore((state) => state.getSelectedProject());
   const { canViewMenu } = usePermissions();
 
-  const visibleItems = menuItems.filter((item) => canViewMenu(item.key));
+  const visibleItems = menuItems.filter(
+    (item) => item.enabledInSprint1 && canViewMenu(item.key),
+  );
 
   return (
     <DrawerContentScrollView {...props} contentContainerStyle={styles.drawerContent}>
@@ -100,7 +102,7 @@ export function MainDrawerNavigator() {
       }}
     >
       {menuItems
-        .filter((item) => canViewMenu(item.key))
+        .filter((item) => item.enabledInSprint1 && canViewMenu(item.key))
         .map((item) => {
           const Component = screenComponents[item.screen];
 

@@ -21,7 +21,7 @@ export function RootNavigator() {
   const showProjectSelect = needsProjectSelection(isAuthenticated, projects, selectedProjectId);
 
   if (isBootstrapping) {
-    return <AppLoader message="Starting Blue Marketing…" />;
+    return <AppLoader message="Starting Blue Marketing..." />;
   }
 
   return (
